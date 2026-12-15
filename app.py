@@ -20,7 +20,9 @@ def dang_ky(ma_lop, ma_sv):
 
 
 def xem_lop():
-    pass
+    for item in lop:
+        da_dang_ky = len(item["ds_sv"])
+        print(f"{item['ma']} - {item['ten']}: {da_dang_ky}/{item['si_so']}")
 
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
