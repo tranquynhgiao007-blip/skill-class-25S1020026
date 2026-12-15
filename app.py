@@ -28,7 +28,22 @@ def xem_lop():
     return tong_sv * HOC_PHI
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    src = None
+    dst = None
+    for item in lop:
+        if item["ma"] == lop_cu:
+            src = item
+        if item["ma"] == lop_moi:
+            dst = item
+
+    if src is None or dst is None:
+        return False
+    if ma_sv not in src["ds_sv"]:
+        return False
+
+    src["ds_sv"].remove(ma_sv)
+    dst["ds_sv"].append(ma_sv)
+    return True
 
 
 if __name__ == "__main__":
